@@ -1,42 +1,36 @@
 {
-  "name": "@datom-solutions/landing-datom",
-  "version": "0.1.0",
+  "name": "datom",
   "private": true,
-  "description": "Datom Solutions marketing site and repository automation.",
-  "license": "SEE LICENSE IN LICENSE",
-  "homepage": "https://github.com/Datom-Solutions/Landing-Datom#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Datom-Solutions/Landing-Datom.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Datom-Solutions/Landing-Datom/issues"
-  },
-  "engines": {
-    "node": ">=24.0.0",
-    "npm": ">=11.0.0"
-  },
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint": "npm run format:check && npm run lint:md && npm run lint:spell",
-    "lint:md": "markdownlint-cli2",
-    "lint:spell": "cspell --no-progress --no-summary \"**/*.{md,yml,yaml,json,jsonc,toml,sh}\"",
-    "lint:links": "lychee --config lychee.toml .",
-    "lint:licenses": "license-checker-rseidelsohn --summary --failOn \"GPL-2.0-only;GPL-2.0-or-later;GPL-3.0-only;GPL-3.0-or-later;AGPL-3.0-only;AGPL-3.0-or-later\"",
-    "audit": "bash scripts/audit.sh",
-    "prepare": "husky",
-    "verify": "npm run lint && npm run audit"
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@hugeicons/react": "^1.1.10",
+    "gsap": "^3.15.1",
+    "ogl": "^1.0.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
-    "cspell": "^10.7.0",
-    "husky": "^9.1.7",
-    "license-checker-rseidelsohn": "^4.4.2",
-    "lint-staged": "^17.6.3",
-    "markdownlint-cli2": "^0.24.2",
-    "prettier": "^3.10.2",
-    "wrangler": "^4.171.0"
+    "@cloudflare/vite-plugin": "^1.70.2",
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
+    "vite": "^8.3.6",
+    "wrangler": "^4.168.0"
   }
 }

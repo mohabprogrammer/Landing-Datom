@@ -1,0 +1,250 @@
+/* ─────────────────────────────────────────────────────────────
+   WORK — independent cinematic showcases
+   ───────────────────────────────────────────────────────────── */
+
+.work-cine {
+  background: #000000;
+  color: #ffffff;
+}
+
+.work-cine__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-block: clamp(7rem, 16vh, 11rem) clamp(2.5rem, 6vh, 4rem);
+}
+
+.work-cine__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #6ea9fb;
+}
+
+.work-cine__title {
+  max-width: 12ch;
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+.work-cine__lead {
+  max-width: 54ch;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
+  color: #9fb0c6;
+}
+
+/* ── Scenes ── */
+
+.work-cine__viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.work-cine__track {
+  display: flex;
+}
+
+.work-cine__track {
+  flex-direction: row;
+  width: max-content;
+  height: 100%;
+}
+
+.work-cine__track .work-scene {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  min-height: 100%;
+  border-top: 0;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.work-scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(2rem, 6vw, 5rem);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.work-scene__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.work-scene__media {
+  will-change: clip-path;
+}
+
+.work-scene__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.work-scene__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.work-scene__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.92) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+.work-scene--flip .work-scene__veil {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.92) 100%),
+    linear-gradient(270deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+.work-scene__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 560px;
+}
+
+.work-scene--flip .work-scene__copy {
+  margin-inline-start: auto;
+}
+
+.work-scene__meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: #9fb0c6;
+}
+
+.work-scene__title {
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.work-scene__body {
+  max-width: 52ch;
+  font-size: clamp(0.92rem, 1.1vw, 1rem);
+  line-height: 1.65;
+  color: #c8d3e2;
+}
+
+.work-scene__link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.work-scene__link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Closing ── */
+
+.work-cine__closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding-block: clamp(4rem, 10vh, 8rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.work-cine__closing h2 {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.work-cine__closing p {
+  max-width: 48ch;
+  color: #9fb0c6;
+  line-height: 1.7;
+}
+
+.work-cine__cta {
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: #1d66eb;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.work-cine__cta:hover {
+  background: #0d55d9;
+}
+
+/* -- Horizontal progress HUD -- */
+
+.work-cine__hud {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .work-cine__hud {
+    position: absolute;
+    inset: auto 0 1.5rem 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 0.66rem;
+    color: #c8d3e2;
+    pointer-events: none;
+  }
+
+  .work-cine__hud-track {
+    width: clamp(120px, 18vw, 220px);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+  }
+
+  .work-cine__hud-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    transform-origin: left center;
+    transition: transform 0.35s ease;
+  }
+
+  [dir="rtl"] .work-cine__hud-fill {
+    transform-origin: right center;
+  }
+}
